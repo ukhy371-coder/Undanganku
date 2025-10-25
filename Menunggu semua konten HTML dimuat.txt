@@ -1,0 +1,89 @@
+// Menunggu semua konten HTML dimuat sebelum menjalankan script
+document.addEventListener("DOMContentLoaded", function() {
+
+    // --- FUNGSI 1: INPUT NAMA TAMU (dari URL) ---
+    // Cek apakah ada parameter 'to' di URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestName = urlParams.get('to');
+
+    // Jika ada, masukkan ke placeholder
+    const guestElement = document.getElementById('guest-name-placeholder');
+    if (guestName) {
+        // Ganti tanda '+' di URL menjadi spasi
+        guestElement.innerText = guestName.replace(/\+/g, ' ');
+    }
+
+    
+    // --- FUNGSI 2: TOMBOL BUKA UNDANGAN (Scroll) ---
+    const openButton = document.getElementById('open-invite-btn');
+    const mempelaiSection = document.getElementById('mempelai');
+    
+    openButton.addEventListener('click', function() {
+        // Scroll ke bagian 'mempelai' dengan halus
+        mempelaiSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+
+    // --- FUNGSI 3: MENU BERBAGI MAP (Tombol Peta) ---
+    const mapButton = document.getElementById('map-button');
+    const alamatTeks = document.getElementById('alamat-teks').innerText;
+
+    mapButton.addEventListener('click', function() {
+        // Membuat link Google Maps dari teks alamat
+        // 'encodeURIComponent' mengubah alamat menjadi format URL yang aman
+        const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(alamatTeks)}`;
+        
+        // Membuka Google Maps di tab baru
+        window.open(googleMapsUrl, '_blank');
+    });
+
+
+    // --- FUNGSI 4: GALERI PRE-WEDDING (Slider) ---
+    const slides = document.querySelector('.slides');
+    const slideItems = document.querySelectorAll('.slide');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    
+    let currentIndex = 0;
+    const totalSlides = slideItems.length;
+
+    function updateSlider() {
+        // Geser 'slides' ke kiri berdasarkan 'currentIndex'
+        slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    nextBtn.addEventListener('click', function() {
+        // Pindah ke slide berikutnya, kembali ke awal jika sudah di akhir
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateSlider();
+    });
+
+    prevBtn.addEventListener('click', function() {
+        // Pindah ke slide sebelumnya, ke akhir jika sedang di awal
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateSlider();
+    });
+
+    // Inisialisasi slider
+    updateSlider();
+
+
+    // --- FUNGSI 5 & 6: SIMULASI FORM RSVP & UCAPAN ---
+    const rsvpForm = document.getElementById('rsvp-form');
+    const ucapanForm = document.getElementById('ucapan-form');
+
+    rsvpForm.addEventListener('submit', function(event) {
+        event.preventDefault(); // Mencegah halaman reload
+        alert('Konfirmasi Anda telah terkirim! (Simulasi)');
+        rsvpForm.reset(); // Mengosongkan form
+    });
+
+    ucapanForm.addEventListener('submit', function(event) {
+        event.preventDefault(); // Mencegah halaman reload
+        alert('Ucapan Anda telah terkirim! (Simulasi)');
+        // Di aplikasi nyata, Anda akan mengirim ini ke database
+        // dan menambahkannya ke '.ucapan-list'
+        ucapanForm.reset(); // Mengosongkan form
+    });
+
+});

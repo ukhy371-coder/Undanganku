@@ -1,0 +1,271 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* Variabel Warna Sesuai Permintaan */
+:root {
+    --royal-blue: #0A1931; /* Biru tua pekat sebagai latar */
+    --aqua: #40E0D0;      /* Biru muda/tosca cerah untuk aksen */
+    --text-light: #F0F8FF;  /* Teks putih gading */
+    --text-accent: #FFD700; /* Emas muda untuk aksen tambahan */
+}
+
+/* Pengaturan Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    /* Latar abu-abu untuk menonjolkan 'ponsel' di desktop */
+    background-color: #333; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Kontainer Utama 9:16 (1080x1920) */
+.invitation-container {
+    /* 1080px terlalu besar, kita gunakan simulasi 414px (lebar iPhone 11) */
+    width: 100%;
+    max-width: 414px; 
+    height: 100vh; /* Tinggi penuh layar */
+    max-height: 896px; /* Tinggi iPhone 11 */
+    
+    /* Rasio 9:16 */
+    aspect-ratio: 9 / 16; 
+
+    /* Efek scrolling di dalam kontainer */
+    overflow-y: scroll;
+    overflow-x: hidden;
+    
+    background-color: var(--royal-blue);
+    color: var(--text-light);
+    
+    /* Bingkai aqua yang elegan */
+    border: 10px solid var(--aqua);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    
+    /* Scroll-snap agar setiap bagian pas */
+    scroll-snap-type: y mandatory;
+}
+
+/* Pengaturan Umum Setiap Bagian 'Menu' */
+section {
+    min-height: 100vh; /* Setiap bagian setidaknya setinggi layar */
+    padding: 60px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-bottom: 2px dashed var(--aqua);
+    scroll-snap-align: start;
+}
+
+/* Teks dan Judul */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: var(--text-accent);
+    margin: 10px 0;
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--aqua);
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: var(--text-accent);
+    margin: 10px 0;
+}
+
+p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Tombol (Button) */
+.btn {
+    background-color: var(--aqua);
+    color: var(--royal-blue);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background-color: var(--text-light);
+}
+
+/* Penanda Tempat Input (Placeholder) */
+.placeholder-box {
+    width: 100%;
+    border: 3px dashed var(--aqua);
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--aqua);
+    font-style: italic;
+    overflow: hidden; /* Agar gambar pas */
+    margin: 20px 0;
+}
+.placeholder-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ----- Penyesuaian Per Bagian ----- */
+
+/* Menu 1: Cover */
+#cover {
+    justify-content: center;
+}
+#guest-name-placeholder {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    margin: 10px 0;
+}
+
+/* Menu 2: Mempelai */
+.pasangan-foto {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%; /* Bingkai bulat */
+}
+h2.dan {
+    font-size: 4rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--aqua);
+    margin: 0;
+}
+
+/* Menu 3: Acara */
+.info-box {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 15px 0;
+    width: 100%;
+    border: 1px solid var(--aqua);
+}
+.info-box h3 {
+    color: var(--aqua);
+    margin-top: 0;
+}
+p.alamat {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* Menu 4: Galeri Pre-wedding (Slider) */
+.slider {
+    position: relative;
+    width: 100%;
+    max-width: 300px; /* Lebar slider */
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 3px solid var(--aqua);
+}
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+.slide {
+    min-width: 100%;
+    height: 300px; /* Ukuran kotak foto 1:1 */
+    margin: 0;
+    border: none;
+}
+.slider .prev, .slider .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(64, 224, 208, 0.7);
+    color: var(--royal-blue);
+    border: none;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    user-select: none;
+}
+.slider .prev { left: 10px; }
+.slider .next { right: 10px; }
+
+/* Menu 5 & 6: Form RSVP & Ucapan */
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+form input, form select, form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid var(--aqua);
+    background: var(--text-light);
+    color: var(--royal-blue);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+}
+form input::placeholder, form textarea::placeholder {
+    color: #888;
+}
+
+/* Daftar Ucapan */
+.ucapan-list {
+    width: 100%;
+    margin-top: 30px;
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 10px;
+}
+.ucapan-item {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid var(--aqua);
+}
+.ucapan-item:last-child { border-bottom: none; }
+.ucapan-item strong {
+    color: var(--aqua);
+    font-size: 1.1rem;
+}
+.ucapan-item p {
+    font-size: 0.9rem;
+    margin: 5px 0 0 0;
+}
+
+/* Menu 7: Penutup */
+#penutup {
+    border-bottom: none;
+}

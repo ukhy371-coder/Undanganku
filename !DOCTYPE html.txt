@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan R & D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="invitation-container">
+
+        <section id="cover">
+            <h2>Undangan Pernikahan</h2>
+            <h1>Rian & Dita</h1>
+            <p>Kepada Yth.</p>
+            <h3 id="guest-name-placeholder">[Nama Tamu Undangan]</h3>
+            <p>(Mohon maaf apabila ada kesalahan penulisan nama/gelar)</p>
+            <button id="open-invite-btn" class="btn">Buka Undangan</button>
+        </section>
+
+        <section id="mempelai">
+            <h2>Om Swastiastu,</h2>
+            <p>Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa, kami bermaksud mengundang Anda dalam upacara Manusa Yadnya Pawiwahan (Pernikahan) putra-putri kami:</p>
+            
+            <div class="placeholder-box foto-pasangan">
+                <span class="placeholder-text">Input Foto Pasangan (1:1)</span>
+                </div>
+
+            <h3>Rian Sanjaya</h3>
+            <p>(Putra dari Bpk. Made & Ibu. Ketut)</p>
+            
+            <h2 class="dan">&</h2>
+
+            <h3>Dita Lestari</h3>
+            <p>(Putri dari Bpk. Wayan & Ibu. Komang)</p>
+        </section>
+
+        <section id="acara">
+            <h2>Save The Date</h2>
+            <p>Kami sangat mengharapkan kehadiran Anda untuk memberikan doa restu pada hari bahagia kami.</p>
+
+            <div class="info-box">
+                <h3>Akad Nikah</h3>
+                <p><strong>Sabtu, 18 November 2025</strong></p>
+                <p>Pukul 09:00 - 11:00 WITA</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Resepsi</h3>
+                <p><strong>Sabtu, 18 November 2025</strong></p>
+                <p>Pukul 12:00 - 15:00 WITA</p>
+                
+                <p class="alamat">
+                    <strong>Lokasi:</strong>
+                    <span id="alamat-teks">
+                        Gedung Graha Kencana, Jl. Mawar No. 123, Denpasar, Bali
+                    </span>
+                </p>
+
+                <button id="map-button" class="btn">Buka Peta Lokasi</button>
+            </div>
+        </section>
+
+        <section id="galeri">
+            <h2>Momen Bahagia Kami</h2>
+            
+            <div class="slider">
+                <div class="slides">
+                    <div class="slide placeholder-box">
+                        <span class="placeholder-text">Input Foto Pre-wedding 1</span>
+                        </div>
+                    <div class="slide placeholder-box">
+                        <span class="placeholder-text">Input Foto Pre-wedding 2</span>
+                        </div>
+                    <div class="slide placeholder-box">
+                        <span class="placeholder-text">Input Foto Pre-wedding 3</span>
+                        </div>
+                </div>
+                <button class="prev">&#10094;</button>
+                <button class="next">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="rsvp">
+            <h2>Konfirmasi Kehadiran</h2>
+            <p>Mohon konfirmasi kehadiran Anda untuk kelancaran acara kami.</p>
+            <form id="rsvp-form">
+                <input type="text" placeholder="Nama Anda" required>
+                <select required>
+                    <option value="">Konfirmasi Kehadiran</option>
+                    <option value="hadir">Hadir</option>
+                    <option value="tidak">Tidak Hadir</option>
+                </select>
+                <input type="number" placeholder="Jumlah Tamu (termasuk Anda)" min="1">
+                <button type="submit" class="btn">Kirim Konfirmasi</button>
+            </form>
+        </section>
+
+        <section id="ucapan">
+            <h2>Buku Tamu</h2>
+            <p>Berikan ucapan dan doa restu Anda kepada kami.</p>
+            <form id="ucapan-form">
+                <input type="text" placeholder="Nama Anda" required>
+                <textarea placeholder="Tulis ucapan Anda di sini..." rows="4" required></textarea>
+                <button type="submit" class="btn">Kirim Ucapan</button>
+            </form>
+            <div class="ucapan-list">
+                <div class="ucapan-item">
+                    <strong>Budi</strong>
+                    <p>Selamat ya Rian & Dita! Lancar sampai hari H.</p>
+                </div>
+                <div class="ucapan-item">
+                    <strong>Citra</strong>
+                    <p>Semoga menjadi keluarga yang samawa, aamiin.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="penutup">
+            <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir untuk memberikan doa restu.</p>
+            <h2>Terima Kasih</h2>
+            <h1>Rian & Dita</h1>
+            <p>Om Shanti, Shanti, Shanti, Om.</p>
+        </section>
+
+    </div> <script src="script.js"></script>
+</body>
+</html>
